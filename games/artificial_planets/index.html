@@ -36,12 +36,17 @@ footer{bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translate
 #notice:empty{display:none}
 @media(max-width:610px){header strong{display:none}header{padding:8px}}
 @media(max-width:370px){footer{gap:2px;padding:4px}footer button{padding:0 5px}#status,#power{margin-left:5px}}
-</style>  <script type="module" crossorigin src="./assets/index-CRdow8Ce.js"></script>
+#station{width:min(340px,94vw);font-size:13px;max-height:min(66dvh,calc(100dvh - 94px))}
+#station p{margin:3px 0}#station button:not(#stationClose){width:100%;margin-top:5px;font-size:13px}
+#build{background:#ffc183;color:#302218}summary{cursor:pointer;color:#83edd6}
+button:disabled{opacity:.55;cursor:default}#notice{max-width:90vw;width:max-content}
+@media(max-width:400px){#task,#details{font-size:11px;padding-inline:5px}#station{padding:10px}}
+</style>  <script type="module" crossorigin src="./assets/index-B5QIGUTU.js"></script>
 </head>
 <body>
 <canvas id="view" aria-label="地表をタップして移動、ドラッグで見回す"></canvas>
 <header><button id="menu" aria-label="システムメニュー" aria-expanded="false">☰</button><strong>ARTIFICIAL PLANETS</strong></header>
-<aside id="help" hidden><strong>02 / SURFACE</strong><p>金色の砂を自動で採掘します。<br>左右ドラッグで旋回、上下で角度調整。<br>ピンチ・ホイールでズーム。<br>地面をタップすると移動後に採掘を再開。<br>機体か下の UNIT をタップして複製・帰還。<br>電池が減ると自動充電し、採掘を再開します。<br>手動帰還では充電後に待機します。<br>受光器か「拠点」で充電口を増設できます。</p><button id="close">閉じる</button></aside>
+<aside id="help" hidden><strong>03 / SURFACE</strong><p>橙の砂から Fe₂O₃ を採取。満載で帰還し、<br>充電口で Fe と O₂ に分離します。<br>左右ドラッグで旋回、上下で角度調整。<br>ピンチ・ホイールでズーム。<br>地面をタップすると移動後に採掘を再開。<br>機体か下の UNIT をタップして複製・帰還。<br>電池が減ると自動充電し、採掘を再開します。<br>手動帰還では充電後に待機します。<br>「拠点」で倉庫を建設し、Cu を回収。<br>配線後に精製施設を建てると自動化できます。<br>10秒ごとにこの端末に自動保存します。</p><button id="save">今すぐ保存</button> <button id="reset">初期化</button> <button id="close">閉じる</button></aside>
 <section><button id="task" aria-expanded="true"><span id="goal"></span><progress id="bar" max="10" value="0"></progress></button><div id="details"></div></section>
 <aside id="fleet" hidden>
 <strong id="count"></strong><div id="units"></div>
@@ -53,6 +58,9 @@ footer{bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translate
 <button id="stationClose" aria-label="拠点を閉じる">×</button>
 <strong>AP-SPS / 01</strong><br>受光ステーション
 <p id="capacity"></p><p id="usage"></p>
+<div id="materials"></div><div id="products"></div>
+<details><summary id="reaction"></summary>2Fe₂O₃ → 4Fe + 3O₂<br>10 kg → 7 kg + 3 kg（概算）<br>受電中は電力供給を一定と仮定</details>
+<button id="survey"></button><button id="build"></button>
 <button id="expand"></button>
 </aside>
 <div id="notice" role="status"></div>
