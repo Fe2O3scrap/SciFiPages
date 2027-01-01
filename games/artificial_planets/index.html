@@ -2,67 +2,57 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artificial Planets · 01</title>
-<style>
-* { box-sizing:border-box }
-body { margin:0; background:#262125; color:#fff6e7; font:14px system-ui,sans-serif }
-canvas { display:block; width:100vw; height:100dvh; touch-action:none }
-[hidden]{display:none!important}
-header,aside,section,footer,#notice{position:fixed;background:#171a20ed;border:1px solid #ffffff28;border-radius:14px;padding:8px;box-shadow:0 4px 20px #23191426}
-button{font:600 14px system-ui;color:inherit;background:#ffffff10;border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer}
-button:hover{background:#ffffff27}
-header{top:14px;left:14px;display:flex;align-items:center;gap:12px;padding-right:16px}
-strong{font:600 12px monospace;letter-spacing:.13em}
-section{top:14px;right:14px}
-#task{display:block;text-align:left;font-size:13px}
-progress{display:block;width:100%;height:6px;accent-color:#ffc183;margin-top:4px}
-#details{padding:6px 10px;color:#ffd7ab;font-size:12px}
-aside{z-index:2;max-height:70dvh;overflow:auto;line-height:1.8}
-#help{left:14px;top:82px;padding:16px;max-width:calc(100vw - 28px)}
-#fleet{bottom:86px;left:50%;transform:translateX(-50%);width:min(300px,94vw);display:grid;gap:6px;grid-template-columns:1fr 1fr}
-#fleet div,#fleet strong{grid-column:1/-1;padding:4px}
-#station{bottom:86px;left:50%;transform:translateX(-50%);width:min(310px,94vw);padding:16px}
-#station p{margin:8px 0;color:#ffdbab}
-#expand{width:100%;background:#83edd6;color:#132627}
-#stationClose{float:right}
-#power{font:12px monospace;color:#83edd6;margin-left:8px}
-#units{display:flex;flex-wrap:wrap;gap:6px}
-#copy,button[aria-pressed=true]{background:#83edd6;color:#132627}
-#copy[data-short=true]{color:#ffd1a1;background:#523b30}
-footer{bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;gap:6px}
-#status{color:#ffc48a;margin-left:10px;font-size:12px}
-#notice{top:24%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3}
-#notice:empty{display:none}
-@media(max-width:610px){header strong{display:none}header{padding:8px}}
-@media(max-width:370px){footer{gap:2px;padding:4px}footer button{padding:0 5px}#status,#power{margin-left:5px}}
-#station{width:min(340px,94vw);font-size:13px;max-height:min(66dvh,calc(100dvh - 94px))}
-#station p{margin:3px 0}#station button:not(#stationClose){width:100%;margin-top:5px;font-size:13px}
-#build{background:#ffc183;color:#302218}summary{cursor:pointer;color:#83edd6}
-button:disabled{opacity:.55;cursor:default}#notice{max-width:90vw;width:max-content}
-@media(max-width:400px){#task,#details{font-size:11px;padding-inline:5px}#station{padding:10px}}
-</style>  <script type="module" crossorigin src="./assets/index-B5QIGUTU.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AP-SPS · Artificial Planets</title>
+  <script type="module" crossorigin src="./assets/index-5TfN4044.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-JE3MPY.css">
 </head>
 <body>
-<canvas id="view" aria-label="地表をタップして移動、ドラッグで見回す"></canvas>
-<header><button id="menu" aria-label="システムメニュー" aria-expanded="false">☰</button><strong>ARTIFICIAL PLANETS</strong></header>
-<aside id="help" hidden><strong>03 / SURFACE</strong><p>橙の砂から Fe₂O₃ を採取。満載で帰還し、<br>充電口で Fe と O₂ に分離します。<br>左右ドラッグで旋回、上下で角度調整。<br>ピンチ・ホイールでズーム。<br>地面をタップすると移動後に採掘を再開。<br>機体か下の UNIT をタップして複製・帰還。<br>電池が減ると自動充電し、採掘を再開します。<br>手動帰還では充電後に待機します。<br>「拠点」で倉庫を建設し、Cu を回収。<br>配線後に精製施設を建てると自動化できます。<br>10秒ごとにこの端末に自動保存します。</p><button id="save">今すぐ保存</button> <button id="reset">初期化</button> <button id="close">閉じる</button></aside>
-<section><button id="task" aria-expanded="true"><span id="goal"></span><progress id="bar" max="10" value="0"></progress></button><div id="details"></div></section>
-<aside id="fleet" hidden>
-<strong id="count"></strong><div id="units"></div>
-<button id="copy"></button><button id="home">拠点に戻る</button>
-<button id="auto"></button><button id="stock">所持資源</button>
-<div id="inventory" hidden></div>
+<canvas id="view"></canvas>
+<header>
+  <button id="menu" aria-expanded="false" aria-controls="help">☰</button>
+  <strong><i>⬡</i> AP-SPS</strong>
+  <button id="base" aria-expanded="false" aria-controls="station" data-en="Base">拠点</button>
+  <button id="follow" hidden data-en="Follow">追従</button>
+</header>
+<section>
+  <button id="task" aria-expanded="true" aria-controls="details"><span id="goal"></span><progress id="bar" max="10" value="0"></progress></button>
+  <div id="details"></div>
+</section>
+<aside id="help" hidden>
+  <div class="row"><small>AP-SPS　/　SURFACE</small><button id="close">×</button></div>
+  <div class="row"><h1 data-en="Controls">操作ガイド</h1><button id="lang">English</button></div>
+  <p data-en="Drag to orbit and tilt. Pinch or scroll to zoom. Tap the ground to move, then mining resumes.">ドラッグで旋回・角度調整。ピンチやホイールでズーム。地面をタップすると移動後に自動採掘を再開します。</p>
+  <p data-en="Tap a miner or its status panel to switch units, replicate, or return. A full load or low battery triggers an automatic round trip. Manual return ends in standby.">機体か状態パネルをタップして機体切替・複製・帰還。満載時と電池残量低下時は自動で往復します。手動帰還後は待機します。</p>
+  <p data-en="Mine orange Fe₂O₃ and separate it into Fe and O₂ at the dock. Open Base to build storage, collect Cu, lay cables and automate refining.">橙の砂から Fe₂O₃ を集め、充電口で Fe と O₂ に分離します。「拠点」で倉庫を建て、Cu を回収し、配線と精製施設を設置します。</p>
+  <hr><small id="saveInfo"></small>
+  <div class="row actions"><button id="save" data-en="Save now">今すぐ保存</button><button id="reset" data-en="Reset">初期化</button></div>
 </aside>
+<article id="miner">
+  <button id="panel" aria-expanded="false" aria-controls="fleet">
+    <span class="row"><span id="active"></span><span id="status"></span><span id="chevron" aria-hidden="true">⌃</span></span>
+    <span class="meters">
+      <span><span class="row"><span data-en="▰ Battery">▰ バッテリー</span><span><b id="power"></b><em> %</em></span></span>
+      <span class="track"><span id="charge"></span></span></span>
+      <span><span class="row"><span data-en="▦ Cargo">▦ 積載量</span><span><b id="loadValue"></b><em id="maximum"></em></span></span>
+      <span class="track cells"><span id="cargo"></span></span></span>
+    </span>
+    <span class="row"><small id="inventory"></small><small id="free"></small></span>
+  </button>
+  <div id="fleet" hidden>
+    <hr><div class="row"><h1 data-en="Mining robot">採掘ロボット</h1><small id="count"></small></div>
+    <div id="units"></div>
+    <div class="row actions"><button id="auto"></button><button class="primary" id="home"></button></div>
+    <button id="copy"></button>
+  </div>
+  <div id="note"></div>
+</article>
 <aside id="station" hidden>
-<button id="stationClose" aria-label="拠点を閉じる">×</button>
-<strong>AP-SPS / 01</strong><br>受光ステーション
-<p id="capacity"></p><p id="usage"></p>
-<div id="materials"></div><div id="products"></div>
-<details><summary id="reaction"></summary>2Fe₂O₃ → 4Fe + 3O₂<br>10 kg → 7 kg + 3 kg（概算）<br>受電中は電力供給を一定と仮定</details>
-<button id="survey"></button><button id="build"></button>
-<button id="expand"></button>
+  <div class="row"><div><small>AP-SPS　/　01</small><h1 data-en="Receiver station">受光ステーション</h1></div><button id="stationClose">×</button></div>
+  <div id="capacity"></div><small id="usage"></small><hr>
+  <div id="materials"></div><div id="products"></div>
+  <details><summary id="reaction"></summary>2Fe₂O₃ → 4Fe + 3O₂<br>10 kg → 7 kg + 3 kg <span data-en="(approx.)">（概算）</span><br><small data-en="Assumes constant power">受電中は電力供給を一定と仮定</small></details>
+  <button id="survey"></button><button class="primary" id="build"></button><button id="expand"></button>
 </aside>
 <div id="notice" role="status"></div>
-<footer><button id="base" aria-expanded="false">拠点</button><button id="panel" aria-expanded="false"><strong id="active"></strong><span id="status"></span><span id="power"></span></button><button id="follow" hidden>追従</button></footer>
 </body></html>
